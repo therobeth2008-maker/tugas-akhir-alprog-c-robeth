@@ -123,7 +123,7 @@ void tampilkanTagihan(){
     }
 
     for (int i = 0; i < jumlahTagihan; i++){
-        printf("\nTagihan ke%d\n", i+1);
+        printf("\nTagihan ke-%d\n", i+1);
         printf("Nama        : %s\n", daftarTagihan[i].nama);
         printf("Nominal     : Rp%d\n", daftarTagihan[i].nominal);
         printf("Jatuh Tempo : %s\n", daftarTagihan[i].jatuhTempo);
@@ -139,11 +139,61 @@ void tampilkanTagihan(){
 }
 
 void ubahStatus(){
-    printf("belum di update bro!");
+    int nomor;
+
+    if (jumlahTagihan == 0){
+        printf("belum ada tagihan!!!, input dulu\n");
+        return;
+    }
+
+    tampilkanTagihan();
+
+    printf("\nMasukan nomor tagihan yang sudah dibayar: ");
+    scanf("%d", &nomor);
+
+    if(nomor < 1 || nomor > jumlahTagihan){
+        printf("Nomor tagihan tidak valid!, cek lagi!\n");
+        return;
+    }
+
+    daftarTagihan[nomor-1].status = 1;
+
+    printf("Masukan tanggal pembayaran(DD-MM-YYYY): ");
+    scanf("%10s", daftarTagihan[nomor -1].tanggalBayar);
+
+    printf("\nStatus pembayaran berhasil diperbarui!\n");
 }
 
 void cariTagihan(){
-    printf("belum di update bro!");
+    char keyword[50];
+    int ditemukan = 0;
+
+    printf("\n===== CARI TAGIHAN =====\n");
+    printf("Masukan nama tagihan: ");
+    scanf(" %49[^\n]", keyword);
+
+    for (int i = 0; i < jumlahTagihan; i++){
+        if(strcmp(daftarTagihan[i].nama,keyword) == 0){
+            printf("\nTagihan ditemukan! \n");
+            printf("Nama        : %s\n", daftarTagihan[i].nama);
+            printf("Nominal     : Rp%d\n", daftarTagihan[i].nominal);
+            printf("Jatuh Tempo : %s\n", daftarTagihan[i].jatuhTempo);
+
+            if (daftarTagihan[i].status == 0){
+                printf("Status  : BELUM LUNAS!\n");
+            } else {
+                printf("Status  : LUNAS\n");
+                printf("Tanggal Bayar: %s\n", daftarTagihan[i].tanggalBayar);
+            }
+            ditemukan = 1;
+            break;
+        }
+    }
+
+    if(ditemukan == 0){
+        printf("\nTagihan tidak ditemukan! cek lagi!\n");
+    }
+
 }
 
 void urutkanTagihan(){
