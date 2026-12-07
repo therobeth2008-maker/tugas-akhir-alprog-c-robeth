@@ -197,7 +197,29 @@ void cariTagihan(){
 }
 
 void urutkanTagihan(){
-    printf("belum di update bro!");
+    struct Tagihan sementara;
+
+    if(jumlahTagihan == 0){
+        printf("\nBelum ada data tagihan!, input dulu!");
+        return;
+    }
+
+    for (int i =0; i < jumlahTagihan - 1; i++){
+        for(int j = 0; j < jumlahTagihan - i - 1; j++){
+            if(daftarTagihan[j].nominal > daftarTagihan[j + 1].nominal){
+                sementara = daftarTagihan[j];
+                daftarTagihan[j] = daftarTagihan[j + 1];
+                daftarTagihan[j + 1] = sementara;
+            }
+        }
+    }
+
+    printf("\n===== TAGIHAN BERDASARKAN NOMINAL =====\n");
+
+    for(int i = 0; i <jumlahTagihan; i++){
+        printf("\n%d. %s", i + 1, daftarTagihan[i].nama);
+        printf("\n  Nominal: Rp%d\n", daftarTagihan[i].nominal);
+    }
 }
 
 void rekapTagihan(){
