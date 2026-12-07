@@ -223,5 +223,31 @@ void urutkanTagihan(){
 }
 
 void rekapTagihan(){
-    printf("belum di update bro!");
+    int jumlahLunas = 0;
+    int jumlahBelumLunas = 0;
+
+    int totalTagihan = 0;
+    int totalLunas = 0;
+    int totalBelumLunas = 0;
+
+    for (int i = 0; i < jumlahTagihan; i++){
+        totalTagihan += daftarTagihan[i].nominal;
+        
+        if (daftarTagihan[i].status == 1){
+            jumlahLunas++;
+            totalLunas+= daftarTagihan[i].nominal;
+        } else {
+            jumlahBelumLunas++;
+            totalBelumLunas+= daftarTagihan[i].nominal;
+        }
+    }
+
+    printf("\n===== REKAP TAGIHAN BILLTRACK =====\n");
+    printf("Jumlah seluruh tagihan  : %d\n", jumlahTagihan);
+    printf("Tagihan sudah lunas     : %d\n", jumlahLunas);
+    printf("Tagihan belum lunas     : %d\n", jumlahBelumLunas);
+    
+    printf("\nTotal seluruh tagihan : Rp%d\n", totalTagihan);
+    printf("Total sudah dibayar     : Rp%d\n", totalLunas);
+    printf("Total belum bayar       : Rp%d\n", totalBelumLunas);
 }
