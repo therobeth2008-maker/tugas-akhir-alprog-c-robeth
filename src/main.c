@@ -96,7 +96,8 @@ void tampilMenu(){
     printf("4. Cari Tagihan\n");
     printf("5. Urutkan Tagihan\n");
     printf("6. Rekap Tagihan saya\n");
-    printf("7. Keluar\n");
+    printf("7. Hapus Tagihan\n");
+    printf("8. keluar\n");
 
 printf("===========================\n");
 }
