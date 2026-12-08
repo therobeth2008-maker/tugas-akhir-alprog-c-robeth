@@ -199,26 +199,41 @@ void cariTagihan(){
 void urutkanTagihan(){
     struct Tagihan sementara;
 
+    int hari1, bulan1, tahun1;
+    int hari2, bulan2, tahun2;
+
     if(jumlahTagihan == 0){
-        printf("\nBelum ada data tagihan!, input dulu!");
+        printf("\nBelum ada data tagihan\n");
         return;
     }
 
-    for (int i =0; i < jumlahTagihan - 1; i++){
+    for(int i = 0; i < jumlahTagihan - 1; i++){
         for(int j = 0; j < jumlahTagihan - i - 1; j++){
-            if(daftarTagihan[j].nominal > daftarTagihan[j + 1].nominal){
-                sementara = daftarTagihan[j];
-                daftarTagihan[j] = daftarTagihan[j + 1];
-                daftarTagihan[j + 1] = sementara;
-            }
+
+            sscanf(daftarTagihan[j].jatuhTempo,"%d-%d-%d", &hari1, &bulan1, &tahun1);
+            sscanf(daftarTagihan[j +1].jatuhTempo, "%d-%d-%d", &hari2, &bulan2, &tahun2);
+
+            if (tahun1 > tahun2 || (tahun1 == tahun2 && bulan1 > bulan2) 
+                                || (tahun1 == tahun2 && bulan1 == bulan2 && hari1 > hari2)){
+                                    sementara = daftarTagihan[j];
+                                    daftarTagihan[j] = daftarTagihan[j + 1];
+                                    daftarTagihan [j + 1] = sementara;
+                                }
         }
     }
 
-    printf("\n===== TAGIHAN BERDASARKAN NOMINAL =====\n");
+    printf("\n===== URUTAN JATUH TEMPO TERDEKAT =====\n");
 
-    for(int i = 0; i <jumlahTagihan; i++){
+    for(int i = 0; i < jumlahTagihan; i++){
         printf("\n%d. %s", i + 1, daftarTagihan[i].nama);
-        printf("\n  Nominal: Rp%d\n", daftarTagihan[i].nominal);
+        printf("\n  Nominal     : Rp%d", daftarTagihan[i].nominal);
+        printf("\n  Jatuh Tempo : %s", daftarTagihan[i].jatuhTempo);
+
+        if(daftarTagihan[i].status == 0){
+            printf("\n  Status  : BELUM LUNAS!\n");
+        } else {
+            printf("\n  Status  : LUNAS\n");
+        }
     }
 }
 
