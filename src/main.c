@@ -24,15 +24,29 @@ void ubahStatus();
 void cariTagihan();
 void urutkanTagihan();
 void rekapTagihan();
+void hapusTagihan();
 
 int main(){
-    int pilihan;
+    int pilihan = 0;
+    char inputMenu[20];
 
     do {
+        pilihan = 0;
+
         tampilMenu();
 
         printf("Pilih menu: ");
-        scanf("%d", &pilihan);
+
+        if(scanf("%19s", inputMenu) != 1){
+            break;
+        }
+
+        if(inputMenu[0] < '1' || inputMenu[0] > '8' || inputMenu[1] != '\0'){
+            printf("\nInput tidak valid! silahkan masukan angka 1-8.\n");
+            continue;
+        }
+
+        pilihan = inputMenu[0] - '0';
 
         switch (pilihan){
             case 1:
@@ -60,13 +74,17 @@ int main(){
                 break;
 
             case 7:
+                hapusTagihan();
+                break;    
+
+            case 8:
                 printf("Terima Kasih telah menggunakan BillTrack!\n");
                 break;
 
             default:
                 printf("pilihan tidak valid!!!\n");
         }
-    } while (pilihan !=7);
+    } while (pilihan !=8);
     return 0;
 }
 
@@ -265,4 +283,39 @@ void rekapTagihan(){
     printf("\nTotal seluruh tagihan : Rp%d\n", totalTagihan);
     printf("Total sudah dibayar     : Rp%d\n", totalLunas);
     printf("Total belum bayar       : Rp%d\n", totalBelumLunas);
+}
+
+void hapusTagihan(){
+    int nomor;
+    int konfirmasi;
+
+    if(jumlahTagihan == 0){
+        printf("\nBelum ada data tagihan! mau hapus apa?\n");
+        return;
+    }
+
+    tampilkanTagihan();
+
+    printf("\nMasukan nomor tagihan yang ingin dihapus: ");
+    scanf("%d", &nomor);
+
+    if(nomor < 1 || nomor > jumlahTagihan){
+        printf("\nNomor tagihan tidak valid! cek lagi!\n");
+        return;
+    }
+
+    printf("Yakin ingin menghapus tagihan ini? (Y/N): ");
+    scanf(" %c", &konfirmasi);
+
+    if(konfirmasi == 'Y' || konfirmasi == 'y'){
+        for(int i = nomor - 1; i < jumlahTagihan - 1; i++){
+            daftarTagihan[i] = daftarTagihan[i + 1];
+        }
+
+        jumlahTagihan--;
+
+        printf("\nTagihan berhasil dihapus\n");
+    }else {
+        printf("\nPenghapusan dibatalkan!\n");
+    }
 }
