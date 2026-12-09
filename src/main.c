@@ -288,7 +288,7 @@ void rekapTagihan(){
 
 void hapusTagihan(){
     int nomor;
-    int konfirmasi;
+    char konfirmasi;
 
     if(jumlahTagihan == 0){
         printf("\nBelum ada data tagihan! mau hapus apa?\n");
